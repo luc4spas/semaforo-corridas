@@ -22,6 +22,9 @@ targets:
         UILaunchStoryboardName: ""
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lclab.semaforo
     dependencies:
       - target: SemaforoExtensao
         embed: true
