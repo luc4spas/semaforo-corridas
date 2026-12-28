@@ -1,0 +1,123 @@
+[
+  {
+    "arquivo": "oferta-uber-2026-12-28-1742.jpg",
+    "avisos": [
+      "Viagem longa (mais de 30 min)"
+    ],
+    "bonus": "+10% de ganhos Uber Pro",
+    "calculado": {
+      "km_total": 19.5,
+      "minutos_total": 43,
+      "rs_hora_bruto": 46.42,
+      "rs_km_total": 1.71
+    },
+    "capturada_em": "2026-12-28T17:42:00-03:00",
+    "categoria": "Priority",
+    "destino": {
+      "endereco": "Condomínio dos Pássaros, 110, Jardim Pero, Cabo Frio",
+      "km": 17.5,
+      "minutos": 36
+    },
+    "embarque": {
+      "endereco": "R. Interna, Maceió",
+      "km": 2.0,
+      "minutos": 7
+    },
+    "exclusivo": true,
+    "extra_descricao": "retirada prioritária",
+    "extra_incluido": 4.92,
+    "nota_passageiro": 4.87,
+    "observacoes_parser": [
+      "Distâncias usam ponto decimal: 2.0 km e 17.5 km, enquanto valores usam vírgula: R$ 33,27.",
+      "Tempo de embarque vem como '7 min', tempo de viagem como '36 minutos'.",
+      "A Uber já exibe 'Est. de R$1,71/km', que confere com valor dividido por km total incluindo o deslocamento até o passageiro.",
+      "Há valores secundários na tela (+R$ 4,92 e +10%) que o parser não pode confundir com o valor principal."
+    ],
+    "plataforma": "Uber",
+    "rs_km_exibido_uber": 1.71,
+    "valor": 33.27,
+    "viagens_passageiro": 1009
+  },
+  {
+    "arquivo": "notificacao-uber-2026-12-28-1742.jpg",
+    "plataforma": "Uber",
+    "tipo": "notificacao_ios",
+    "capturada_em": "2026-12-28T17:42:00-03:00",
+    "categoria": "UberX",
+    "valor": 31.92,
+    "embarque": {
+      "minutos": 6,
+      "km": 1.6
+    },
+    "observacoes_parser": [
+      "Notificação do iOS mostra categoria, valor e distância até o passageiro, mas não mostra km nem tempo da viagem.",
+      "Sozinha, a notificação não basta para calcular R$/km total; o app precisa ler a tela completa da oferta ao abrir o Uber Driver.",
+      "Valor vem sem espaço: R$31,92. Distância com ponto decimal: 1.6 km."
+    ]
+  },
+  {
+    "arquivo": "oferta-uber-2026-12-28-1744.jpg",
+    "plataforma": "Uber",
+    "capturada_em": "2026-12-28T17:44:00-03:00",
+    "categoria": "UberX",
+    "exclusivo": true,
+    "valor": 19.39,
+    "rs_km_exibido_uber": 2.2,
+    "nota_passageiro": 4.93,
+    "viagens_passageiro": 239,
+    "verificado": true,
+    "extra_incluido": 4.0,
+    "bonus": "+10% de ganhos Uber Pro",
+    "embarque": {
+      "minutos": 3,
+      "km": 0.7,
+      "endereco": "Rua João Martins, Nova São Pedro, São Pedro da Aldeia"
+    },
+    "destino": {
+      "minutos": 15,
+      "km": 8.1,
+      "endereco": "R. Prof. Max, 122, Praia Linda, São Pedro da Aldeia"
+    },
+    "calculado": {
+      "km_total": 8.8,
+      "minutos_total": 18,
+      "rs_km_total": 2.2,
+      "rs_hora_bruto": 64.63
+    },
+    "observacoes_parser": [
+      "Selo Verificado ao lado da nota.",
+      "Extra vem como '+R$ 4,00 incluído' em linha própria, sem descrição longa.",
+      "Endereços quebram em duas linhas."
+    ]
+  },
+  {
+    "arquivo": "oferta-uber-2026-12-28-1744b.jpg",
+    "plataforma": "Uber",
+    "capturada_em": "2026-12-28T17:44:00-03:00",
+    "categoria": "UberX",
+    "exclusivo": true,
+    "valor": 15.34,
+    "rs_km_exibido_uber": 2.74,
+    "nota_passageiro": 4.94,
+    "viagens_passageiro": 564,
+    "verificado": true,
+    "extra_incluido": 4.0,
+    "bonus": "+10% de ganhos Uber Pro",
+    "embarque": {
+      "minutos": 5,
+      "km": 1.1,
+      "endereco": "R. Carmerindo Santos, Centro, São Pedro da Aldeia"
+    },
+    "destino": {
+      "minutos": 12,
+      "km": 4.5,
+      "endereco": "Rua Projetada a, 29, Flexeiras, São Pedro da Aldeia"
+    },
+    "calculado": {
+      "km_total": 5.6,
+      "minutos_total": 17,
+      "rs_km_total": 2.74,
+      "rs_hora_bruto": 54.14
+    }
+  }
+]

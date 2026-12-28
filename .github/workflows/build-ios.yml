@@ -1,0 +1,33 @@
+name: Build iOS (sem assinatura, para AltStore)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+      - name: Gerar projeto
+        working-directory: ios
+        run: xcodegen generate
+      - name: Compilar sem assinatura
+        working-directory: ios
+        run: |
+          xcodebuild -project Semaforo.xcodeproj -scheme Semaforo \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Empacotar IPA
+        working-directory: ios
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Semaforo.app Payload/
+          zip -r Semaforo.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Semaforo-ipa
+          path: ios/Semaforo.ipa

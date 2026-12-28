@@ -1,0 +1,49 @@
+name: Semaforo
+options:
+  bundleIdPrefix: com.lclab
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Semaforo:
+    type: application
+    platform: iOS
+    sources:
+      - Semaforo/App
+      - Semaforo/Compartilhado
+    entitlements:
+      path: Semaforo/App/Semaforo.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.lclab.semaforo
+    info:
+      path: Semaforo/App/Info.plist
+      properties:
+        CFBundleDisplayName: Semáforo
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    dependencies:
+      - target: SemaforoExtensao
+        embed: true
+  SemaforoExtensao:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Semaforo/Extensao
+      - Semaforo/Compartilhado
+    entitlements:
+      path: Semaforo/Extensao/SemaforoExtensao.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.lclab.semaforo
+    info:
+      path: Semaforo/Extensao/Info.plist
+      properties:
+        CFBundleDisplayName: Semáforo Leitura
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPProcessSampleBuffer: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lclab.semaforo.extensao
