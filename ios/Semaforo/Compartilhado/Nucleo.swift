@@ -47,7 +47,7 @@ enum ParserOferta {
     static func extrair(de texto: String) -> Oferta? {
         // Valor principal: maior R$ que não seja extra (+R$) nem estimativa (/km)
         var valores: [Double] = []
-        let padraoValor = try! NSRegularExpression(pattern: #"(?<!\+)R\$\s?(\d{1,3}(?:\.\d{3})*,\d{2})(?!/km)"#)
+        let padraoValor = try! NSRegularExpression(pattern: #"(?<!\+)R\s?\$\s?(\d{1,3}(?:\.\d{3})*[.,]\d{2})(?!/km)"#)
         for m in padraoValor.matches(in: texto, range: NSRange(texto.startIndex..., in: texto)) {
             if let r = Range(m.range(at: 1), in: texto) {
                 valores.append(numero(String(texto[r])))
@@ -69,7 +69,7 @@ enum ParserOferta {
         let (minV, kmV) = trecho(1)
 
         var nota: Double? = nil
-        let padraoNota = try! NSRegularExpression(pattern: #"\b([0-5],\d{2})\s*\(\d+\)"#)
+        let padraoNota = try! NSRegularExpression(pattern: #"\b([0-5][.,]\d{2})\s*\(\d+\)"#)
         if let m = padraoNota.firstMatch(in: texto, range: NSRange(texto.startIndex..., in: texto)),
            let r = Range(m.range(at: 1), in: texto) {
             nota = numero(String(texto[r]))
