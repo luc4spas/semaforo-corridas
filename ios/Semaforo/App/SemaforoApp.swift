@@ -49,6 +49,14 @@ struct ContentView: View {
                 }
                 Section {
                     Button("Salvar") { cfg.salvar() }
+                    Button("Testar notificação") {
+                        let conteudo = UNMutableNotificationContent()
+                        conteudo.title = "Farol: teste"
+                        conteudo.body = "Se você está vendo isso, as notificações estão funcionando."
+                        conteudo.sound = .default
+                        UNUserNotificationCenter.current().add(
+                            UNNotificationRequest(identifier: UUID().uuidString, content: conteudo, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)))
+                    }
                 }
             }
             .navigationTitle("Semáforo de Corridas")
