@@ -74,6 +74,8 @@ class SampleHandler: RPBroadcastSampleHandler {
         conteudo.title = titulo
         conteudo.body = corpo
         conteudo.sound = .defaultRingtone
+        conteudo.interruptionLevel = .timeSensitive
+        conteudo.relevanceScore = 1.0
         let pedido = UNNotificationRequest(identifier: UUID().uuidString, content: conteudo, trigger: nil)
         UNUserNotificationCenter.current().add(pedido)
     }
