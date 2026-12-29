@@ -2,11 +2,13 @@ import ReplayKit
 import Vision
 import UserNotifications
 import CoreImage
+import AVFoundation
 
 class SampleHandler: RPBroadcastSampleHandler {
     private var ultimoProcessamento = Date.distantPast
     private var ultimaChave = ""
     private var processando = false
+    private let voz = AVSpeechSynthesizer()
     private let contextoCI = CIContext(options: [.useSoftwareRenderer: false])
 
     override func broadcastStarted(withSetupInfo setupInfo: [String: NSObject]?) {
@@ -60,6 +62,7 @@ class SampleHandler: RPBroadcastSampleHandler {
     private func notificar(_ oferta: Oferta) {
         let cfg = Configuracao.carregar()
         let av = avaliar(oferta, cfg)
+        falar("\(av.cor). \(moeda(oferta.valor)). \(moeda(oferta.rsKm)) por quilômetro.")
         avisar(
             titulo: "\(av.cor) \(moeda(oferta.valor))  \(moeda(oferta.rsKm))/km",
             corpo: "\(oferta.categoria) \(String(format: "%.1f", oferta.kmTotal)) km em \(oferta.minTotal) min, \(moeda(oferta.rsHora))/hora, lucro est. \(moeda(av.lucro))"
@@ -70,8 +73,20 @@ class SampleHandler: RPBroadcastSampleHandler {
         let conteudo = UNMutableNotificationContent()
         conteudo.title = titulo
         conteudo.body = corpo
-        conteudo.sound = .default
+        conteudo.sound = .defaultRingtone
         let pedido = UNNotificationRequest(identifier: UUID().uuidString, content: conteudo, trigger: nil)
         UNUserNotificationCenter.current().add(pedido)
+    }
+}
+
+extension SampleHandler {
+    func falar(_ texto: String) {
+        let sessao = AVAudioSession.sharedInstance()
+        try? sessao.setCategory(.playback, mode: .voicePrompt, options: [.duckOthers])
+        try? sessao.setActive(true)
+        let fala = AVSpeechUtterance(string: texto)
+        fala.voice = AVSpeechSynthesisVoice(language: "pt-BR")
+        fala.rate = 0.55
+        voz.speak(fala)
     }
 }
